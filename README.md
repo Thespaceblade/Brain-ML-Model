@@ -1,11 +1,19 @@
-# Brain Bleeding Classification Model
+<h1 align="center">Brain Bleeding Classifier</h1>
 
-A deep learning model for classifying brain bleeding from medical MRI images using CNNs with transfer learning. This project uses ResNet50 and EfficientNet architectures to classify brain scans as either showing bleeding/tumors or no bleeding.
+<p align="center">A deep learning model that sorts brain MRI scans, built on ResNet50 and EfficientNet.</p>
 
-## Links
+<p align="center">
+  <a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app"><b>Try the app</b></a>
+</p>
 
-- [GitHub Repository](https://github.com/Thespaceblade/Brain-ML-Model)
-- [Portfolio](https://jasonindata.vercel.app)
+<a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app"><img src=".github/images/app.jpg" width="100%" alt="Brain Bleeding Classifier"></a>
+
+A learning project, not a medical device. The app sleeps when idle, so the first visit can take a minute to wake.
+
+<p align="center">
+  <img src=".github/images/roc.jpg" width="48%" alt="ROC curve on the test set">
+  <img src=".github/images/confusion.jpg" width="48%" alt="Confusion matrix on the test set">
+</p>
 
 ## Features
 
@@ -184,7 +192,7 @@ The model uses transfer learning with the following architectures:
 - Output: 2 classes (bleeding, no_bleeding)
 - Normalization: ImageNet statistics (mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Brain-ML-Model/
