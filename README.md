@@ -10,11 +10,6 @@
 
 A learning project, not a medical device. The app sleeps when idle, so the first visit can take a minute to wake.
 
-<p align="center">
-  <img src=".github/images/roc.jpg" width="48%" alt="ROC curve on the test set">
-  <img src=".github/images/confusion.jpg" width="48%" alt="Confusion matrix on the test set">
-</p>
-
 ## Features
 
 - **Transfer Learning**: Pre-trained ImageNet weights for better performance
