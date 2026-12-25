@@ -1,4 +1,10 @@
-<h1 align="center">Brain Bleeding Classifier</h1>
+<a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+    <source type="image/avif" srcset=".github/images/cover.avif">
+    <img src=".github/images/cover.webp" width="100%" alt="Brain Bleeding Classifier: sorts brain MRI scans with ResNet50 and EfficientNet">
+  </picture>
+</a>
 
 <p align="center">A deep learning model that sorts brain MRI scans, built on ResNet50 and EfficientNet.</p>
 
