@@ -230,7 +230,7 @@ def plot_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray,
         matplotlib Figure object
     """
     if class_names is None:
-        class_names = ['No Bleeding', 'Bleeding']
+        class_names = ['No Tumor', 'Tumor']
     
     cm = confusion_matrix(y_true, y_pred)
     

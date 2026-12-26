@@ -1,5 +1,5 @@
 """
-Prediction script for brain bleeding classification model.
+Prediction script for brain tumor classification model.
 """
 
 import argparse
@@ -55,7 +55,7 @@ def predict_image(model, image_path, device, img_size=224):
         probabilities = torch.nn.functional.softmax(outputs, dim=1)
         confidence, predicted = torch.max(probabilities, 1)
     
-    class_names = ['No Bleeding', 'Bleeding']
+    class_names = ['No Tumor', 'Tumor']
     prediction = class_names[predicted.item()]
     confidence = confidence.item()
     
@@ -100,8 +100,8 @@ def predict(args):
         print(f"Prediction: {prediction}")
         print(f"Confidence: {confidence:.4f} ({confidence * 100:.2f}%)")
         print(f"\nProbabilities:")
-        print(f"  No Bleeding: {probabilities[0]:.4f} ({probabilities[0] * 100:.2f}%)")
-        print(f"  Bleeding: {probabilities[1]:.4f} ({probabilities[1] * 100:.2f}%)")
+        print(f"  No Tumor: {probabilities[0]:.4f} ({probabilities[0] * 100:.2f}%)")
+        print(f"  Tumor: {probabilities[1]:.4f} ({probabilities[1] * 100:.2f}%)")
     
     # Predict on directory
     elif args.image_dir:
@@ -133,8 +133,8 @@ def predict(args):
                 'image': img_file,
                 'prediction': prediction,
                 'confidence': confidence,
-                'prob_no_bleeding': probabilities[0],
-                'prob_bleeding': probabilities[1]
+                'prob_no_tumor': probabilities[0],
+                'prob_tumor': probabilities[1]
             })
             print(f"{img_file}: {prediction} ({confidence * 100:.2f}%)")
         
@@ -151,7 +151,7 @@ def predict(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Predict brain bleeding from images')
+    parser = argparse.ArgumentParser(description='Predict brain tumors from images')
     
     # Model arguments
     parser.add_argument('--model_path', type=str, required=True,

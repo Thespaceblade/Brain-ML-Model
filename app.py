@@ -1,5 +1,5 @@
 """
-Streamlit Web Interface for Brain Bleeding Classification Model
+Streamlit Web Interface for Brain Tumor Classification Model
 Real-time testing and visualization interface
 """
 
@@ -18,7 +18,7 @@ from PIL import Image
 
 # Page configuration - MUST be first Streamlit call
 st.set_page_config(
-    page_title="Brain Bleeding Classifier",
+    page_title="Brain Tumor Classifier",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -400,7 +400,7 @@ st.markdown("""
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
     }
     
-    /* Bleeding prediction box */
+    /* Tumor prediction box */
     .bleeding {
         background: linear-gradient(135deg, #ffcdd2 0%, #ffb3ba 100%);
         border: 3px solid #d32f2f;
@@ -1357,14 +1357,14 @@ def get_default_model_path():
 def _image_dirs_for_category(category):
     """Return candidate directories for sample/test images (samples/ preferred)."""
     base = get_app_base_dir()
-    if category == 'Bleeding':
+    if category == 'Tumor':
         subdirs = [
-            os.path.join(base, "samples", "bleeding"),
+            os.path.join(base, "samples", "tumor"),
             os.path.join(base, "data", "test", "bleeding"),
         ]
     else:
         subdirs = [
-            os.path.join(base, "samples", "no_bleeding"),
+            os.path.join(base, "samples", "no_tumor"),
             os.path.join(base, "data", "test", "no_bleeding"),
         ]
     return subdirs
@@ -1644,7 +1644,7 @@ def predict_image(model, image_tensor, device):
             probabilities = torch.nn.functional.softmax(outputs, dim=1)
             confidence, predicted = torch.max(probabilities, 1)
         
-        class_names = ['No Bleeding', 'Bleeding']
+        class_names = ['No Tumor', 'Tumor']
         prediction = class_names[predicted.item()]
         confidence_score = confidence.item()
         prob_array = probabilities[0].cpu().numpy()
@@ -1658,11 +1658,11 @@ def get_test_images():
     """Get available test/sample images (samples/ first, then data/test)."""
     try:
         test_images = {
-            'Bleeding': [],
-            'No Bleeding': []
+            'Tumor': [],
+            'No Tumor': []
         }
         
-        for category in ('Bleeding', 'No Bleeding'):
+        for category in ('Tumor', 'No Tumor'):
             seen = set()
             files = []
             for directory in _image_dirs_for_category(category):
@@ -1682,7 +1682,7 @@ def get_test_images():
         
         return test_images
     except Exception:
-        return {'Bleeding': [], 'No Bleeding': []}
+        return {'Tumor': [], 'No Tumor': []}
 
 
 def get_sample_images(num_samples=4):
@@ -1690,7 +1690,7 @@ def get_sample_images(num_samples=4):
     try:
         samples = []
         
-        for category in ('Bleeding', 'No Bleeding'):
+        for category in ('Tumor', 'No Tumor'):
             count = 0
             for directory in _image_dirs_for_category(category):
                 if not os.path.exists(directory):
@@ -1831,8 +1831,8 @@ def notebook_to_html(notebook_path):
 def create_probability_chart(probabilities):
     """Return a simple table for Streamlit native bar chart (no plotly)."""
     return {
-        "No Bleeding": float(probabilities[0] * 100),
-        "Bleeding": float(probabilities[1] * 100),
+        "No Tumor": float(probabilities[0] * 100),
+        "Tumor": float(probabilities[1] * 100),
     }
 
 
@@ -1901,7 +1901,7 @@ def page_home(img_size):
             uploaded_file = st.file_uploader(
                 "Upload a brain scan image",
                 type=['png', 'jpg', 'jpeg', 'bmp', 'tiff'],
-                help="Upload a medical image (CT scan or MRI) for classification",
+                help="Upload a brain MRI scan for classification",
                 label_visibility="collapsed"
             )
             
@@ -1938,17 +1938,17 @@ def page_home(img_size):
             # Test image selection with dropdowns
             test_images = get_test_images()
             
-            if len(test_images['Bleeding']) == 0 and len(test_images['No Bleeding']) == 0:
+            if len(test_images['Tumor']) == 0 and len(test_images['No Tumor']) == 0:
                 st.warning(
-                    "No test images found. Add images under `samples/bleeding` and "
-                    "`samples/no_bleeding`, or `data/test/...`."
+                    "No test images found. Add images under `samples/tumor` and "
+                    "`samples/no_tumor`, or `data/test/...`."
                 )
             else:
                 available_categories = []
-                if len(test_images['Bleeding']) > 0:
-                    available_categories.append('Bleeding')
-                if len(test_images['No Bleeding']) > 0:
-                    available_categories.append('No Bleeding')
+                if len(test_images['Tumor']) > 0:
+                    available_categories.append('Tumor')
+                if len(test_images['No Tumor']) > 0:
+                    available_categories.append('No Tumor')
                 
                 if len(available_categories) > 0:
                     # Initialize category selection from stored test image if available
@@ -1962,7 +1962,7 @@ def page_home(img_size):
                         "Select image category:",
                         available_categories,
                         index=0 if initial_category is None else available_categories.index(initial_category),
-                        help="Choose whether to test with bleeding or no bleeding images",
+                        help="Choose whether to test with tumor or no-tumor scans",
                         key="test_category_select"
                     )
                     
@@ -2044,9 +2044,9 @@ def page_home(img_size):
                                 display_img = sample_img.copy()
                                 display_img.thumbnail((120, 120), Image.Resampling.LANCZOS)
                                 
-                                label_class = "bleeding" if sample['category'] == 'Bleeding' else "no-bleeding"
-                                label_color = "#b71c1c" if sample['category'] == 'Bleeding' else "#1b5e20"
-                                bg_color = "#ffcdd2" if sample['category'] == 'Bleeding' else "#c8e6c9"
+                                label_class = "bleeding" if sample['category'] == 'Tumor' else "no-bleeding"
+                                label_color = "#b71c1c" if sample['category'] == 'Tumor' else "#1b5e20"
+                                bg_color = "#ffcdd2" if sample['category'] == 'Tumor' else "#c8e6c9"
                                 
                                 st.markdown(f"""
                                 <div style="
@@ -2116,7 +2116,7 @@ def page_home(img_size):
                     probabilities = st.session_state.probabilities
                     
                     # Prediction box
-                    if prediction == "Bleeding":
+                    if prediction == "Tumor":
                         st.markdown(
                             f'<div class="prediction-box bleeding">'
                             f'<h2>{prediction} Detected</h2>'
@@ -2144,9 +2144,9 @@ def page_home(img_size):
                     st.subheader("Detailed Probabilities")
                     col3, col4 = st.columns(2)
                     with col3:
-                        st.metric("No Bleeding", f"{probabilities[0]*100:.2f}%")
+                        st.metric("No Tumor", f"{probabilities[0]*100:.2f}%")
                     with col4:
-                        st.metric("Bleeding", f"{probabilities[1]*100:.2f}%")
+                        st.metric("Tumor", f"{probabilities[1]*100:.2f}%")
 
 
 def page_batch(img_size):
@@ -2179,8 +2179,8 @@ def page_batch(img_size):
                                 'Filename': uploaded_file.name,
                                 'Prediction': 'Error',
                                 'Confidence': f"Image open error: {str(img_error)}",
-                                'No Bleeding Prob': 'N/A',
-                                'Bleeding Prob': 'N/A'
+                                'No Tumor Prob': 'N/A',
+                                'Tumor Prob': 'N/A'
                             })
                             continue
                         
@@ -2196,8 +2196,8 @@ def page_batch(img_size):
                                 'Filename': uploaded_file.name,
                                 'Prediction': 'Error',
                                 'Confidence': f"Prediction error: {str(pred_error)}",
-                                'No Bleeding Prob': 'N/A',
-                                'Bleeding Prob': 'N/A'
+                                'No Tumor Prob': 'N/A',
+                                'Tumor Prob': 'N/A'
                             })
                             continue
                         
@@ -2205,16 +2205,16 @@ def page_batch(img_size):
                             'Filename': uploaded_file.name,
                             'Prediction': prediction,
                             'Confidence': f"{confidence*100:.2f}%",
-                            'No Bleeding Prob': f"{probabilities[0]*100:.2f}%",
-                            'Bleeding Prob': f"{probabilities[1]*100:.2f}%"
+                            'No Tumor Prob': f"{probabilities[0]*100:.2f}%",
+                            'Tumor Prob': f"{probabilities[1]*100:.2f}%"
                         })
                     except Exception as e:
                         results.append({
                             'Filename': uploaded_file.name,
                             'Prediction': 'Error',
                             'Confidence': str(e),
-                            'No Bleeding Prob': 'N/A',
-                            'Bleeding Prob': 'N/A'
+                            'No Tumor Prob': 'N/A',
+                            'Tumor Prob': 'N/A'
                         })
                     
                     progress_bar.progress((idx + 1) / len(uploaded_files))
@@ -2244,11 +2244,11 @@ def page_batch(img_size):
                     st.subheader("Summary Statistics")
                     col1, col2, col3 = st.columns(3)
                     with col1:
-                        bleeding_count = sum(1 for r in results if r['Prediction'] == 'Bleeding')
-                        st.metric("Bleeding Detected", bleeding_count)
+                        bleeding_count = sum(1 for r in results if r['Prediction'] == 'Tumor')
+                        st.metric("Tumor Detected", bleeding_count)
                     with col2:
-                        no_bleeding_count = sum(1 for r in results if r['Prediction'] == 'No Bleeding')
-                        st.metric("No Bleeding", no_bleeding_count)
+                        no_bleeding_count = sum(1 for r in results if r['Prediction'] == 'No Tumor')
+                        st.metric("No Tumor", no_bleeding_count)
                     with col3:
                         st.metric("Total Processed", len(results))
                 
@@ -2268,7 +2268,7 @@ def page_research():
     st.markdown("""
     <div class="experiment-hero">
         <h1>Complete Model Evaluation</h1>
-        <p>Comprehensive experimental evaluation of the Brain Bleeding Classification model</p>
+        <p>Comprehensive experimental evaluation of the Brain Tumor Classification model</p>
         <p style="font-size: 1rem; opacity: 0.9;">ResNet50 Transfer Learning | 99.57% Test Accuracy</p>
     </div>
     """, unsafe_allow_html=True)
@@ -2294,7 +2294,7 @@ def page_research():
         st.subheader("Experiment Overview")
         st.markdown("""
         This experiment presents a comprehensive evaluation of a deep learning model for binary classification 
-        of brain bleeding in medical CT/MRI images. The model uses ResNet50 with transfer learning, trained on 
+        of brain tumors in MRI scans. The model uses ResNet50 with transfer learning, trained on 
         a stratified dataset split with rigorous evaluation protocols.
         """)
         
@@ -2304,7 +2304,7 @@ def page_research():
             st.markdown("""
             <div class="config-card">
                 <h4>Objective</h4>
-                <p>Binary classification of brain bleeding from medical images using deep learning</p>
+                <p>Binary classification of brain tumors from MRI scans using deep learning</p>
             </div>
             """, unsafe_allow_html=True)
         with col2:
@@ -2380,9 +2380,9 @@ def page_research():
             
             ```
                         Predicted
-                      No Bleeding  Bleeding
-            Actual No Bleeding      261          3
-            Actual Bleeding           1        660
+                         No Tumor  Tumor
+            Actual No Tumor      261      3
+            Actual Tumor           1    660
             ```
             
             **Detailed Counts:**
@@ -2458,7 +2458,7 @@ def page_research():
             - **Total Parameters:** 24,558,146
             - **Trainable Parameters:** 24,558,146
             - **Input Size:** 224 × 224 pixels (RGB)
-            - **Output Classes:** 2 (No Bleeding, Bleeding)
+            - **Output Classes:** 2 (No Tumor, Tumor)
             - **Normalization:** ImageNet statistics
               - Mean: [0.485, 0.456, 0.406]
               - Std: [0.229, 0.224, 0.225]
@@ -2732,7 +2732,7 @@ def page_about():
     st.markdown("""
     ### Overview
     
-    This application provides an interactive interface for brain bleeding classification using deep learning.
+    This application provides an interactive interface for brain tumor classification using deep learning.
     The model uses transfer learning with ResNet50 and EfficientNet architectures to classify brain scan images.
     
     ### Features
@@ -2750,7 +2750,7 @@ def page_about():
     - **Web Framework**: Streamlit
     - **Model**: ResNet50 / EfficientNet
     - **Input**: 224×224 RGB images
-    - **Output**: Binary classification (Bleeding / No Bleeding)
+    - **Output**: Binary classification (Tumor / No Tumor)
     
     ### Important Notes
     
@@ -2796,7 +2796,7 @@ def main():
     st.markdown('<div class="header-container">', unsafe_allow_html=True)
     
     # Main Header
-    st.markdown('<h1 class="main-header">Brain Bleeding Classifier</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="main-header">Brain Tumor Classifier</h1>', unsafe_allow_html=True)
     st.markdown('<p class="main-subtitle">ResNet50 & EfficientNet CNN Models | Transfer Learning Classification</p>', unsafe_allow_html=True)
     
     # Header Links - Icon Buttons
@@ -2835,7 +2835,7 @@ def main():
         **Step 2: Select or Upload an Image**
         - Navigate to the **"Single Image"** tab for individual predictions
         - Choose **"Upload Image"** to use your own brain scan image, or **"Use Test Image"** to select from available test images
-        - Test images are available for both bleeding and no bleeding cases - perfect for trying out the model without your own images
+        - Test images are available for both tumor and no-tumor cases - perfect for trying out the model without your own images
         - Or use the **"Batch Processing"** tab for multiple images
         - Supported formats: PNG, JPG, JPEG, BMP, TIFF
         
@@ -2852,11 +2852,11 @@ def main():
         1. **Load Model**: Ensure a model is loaded in the sidebar (check "Model Status")
         2. **Select Image Source**: 
            - Choose **"Upload Image"** to upload your own brain scan image
-           - Or choose **"Use Test Image"** to select from available test images (both bleeding and no bleeding examples are available)
-        3. **Select Test Image** (if using test images): Choose the category (Bleeding or No Bleeding) and then select a specific test image
+           - Or choose **"Use Test Image"** to select from available test images (both tumor and no-tumor examples are available)
+        3. **Select Test Image** (if using test images): Choose the category (Tumor or No Tumor) and then select a specific test image
         4. **Predict**: Click the "Predict" button to analyze the image (test images are processed through the model just like uploaded images)
         5. **View Results**: 
-           - Prediction result (Bleeding / No Bleeding)
+           - Prediction result (Tumor / No Tumor)
            - Confidence score (0-100%)
            - Detailed probability breakdown
            - Interactive probability chart

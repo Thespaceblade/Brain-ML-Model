@@ -171,7 +171,7 @@ def main():
         history=history,
         model_name=model_display_name,
         output_dir=args.output_dir,
-        class_names=['No Bleeding', 'Bleeding']
+        class_names=['No Tumor', 'Tumor']
     )
     
     print(f"\nVisualization generation complete!")

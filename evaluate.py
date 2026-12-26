@@ -1,5 +1,5 @@
 """
-Evaluation script for brain bleeding classification model.
+Evaluation script for brain tumor classification model.
 """
 
 import argparse
@@ -86,7 +86,7 @@ def evaluate(args):
     print(classification_report(
         results['labels'],
         results['predictions'],
-        target_names=['No Bleeding', 'Bleeding']
+        target_names=['No Tumor', 'Tumor']
     ))
     
     # Plot confusion matrix
@@ -99,14 +99,14 @@ def evaluate(args):
         plot_confusion_matrix(
             results['labels'],
             results['predictions'],
-            class_names=['No Bleeding', 'Bleeding'],
+            class_names=['No Tumor', 'Tumor'],
             save_path=cm_path
         )
         print(f"\nConfusion matrix saved to: {cm_path}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Evaluate brain bleeding classification model')
+    parser = argparse.ArgumentParser(description='Evaluate brain tumor classification model')
     
     # Model arguments
     parser.add_argument('--model_path', type=str, required=True,

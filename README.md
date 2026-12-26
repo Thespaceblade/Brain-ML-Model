@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
     <source type="image/avif" srcset=".github/images/cover.avif">
-    <img src=".github/images/cover.webp" width="100%" alt="Brain Bleeding Classifier: sorts brain MRI scans with ResNet50 and EfficientNet">
+    <img src=".github/images/cover.webp" width="100%" alt="Brain Tumor Classifier: sorts brain MRI scans with ResNet50 and EfficientNet">
   </picture>
 </a>
 
@@ -12,7 +12,7 @@
   <a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app"><b>Try the app</b></a>
 </p>
 
-<a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app"><img src=".github/images/app.jpg" width="100%" alt="Brain Bleeding Classifier"></a>
+<a href="https://thespaceblade-brain-ml-model-app-vsuvam.streamlit.app"><img src=".github/images/app.jpg" width="100%" alt="Brain Tumor Classifier"></a>
 
 A learning project, not a medical device. The app sleeps when idle, so the first visit can take a minute to wake.
 
@@ -87,6 +87,8 @@ The script will:
 - Map "notumor" → "no_bleeding"
 - Split Training data into train/val (70/15)
 - Use Testing data as test set
+
+The folders are still called `bleeding` (tumor) and `no_bleeding` (no tumor) from the project's original name. The data contains no bleeding scans.
 
 **Expected Data Structure:**
 ```
@@ -181,7 +183,7 @@ The model uses transfer learning with the following architectures:
 ### ResNet50
 - Pre-trained on ImageNet
 - Custom classifier head with dropout layers
-- Binary classification output (bleeding/no_bleeding)
+- Binary classification output (tumor / no tumor)
 
 ### EfficientNet
 - Support for EfficientNet-B0, B1, B2 variants
@@ -190,7 +192,7 @@ The model uses transfer learning with the following architectures:
 
 **Model Specifications:**
 - Input Size: 224x224 pixels (configurable)
-- Output: 2 classes (bleeding, no_bleeding)
+- Output: 2 classes (tumor, no tumor)
 - Normalization: ImageNet statistics (mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 
 ## Project Structure
@@ -255,7 +257,7 @@ Removing near copies as well leaves 617 unseen images, where the research model 
 - **Formats**: PNG, JPG/JPEG, BMP, TIFF
 - **Size**: Any size (automatically resized to 224x224)
 - **Color**: RGB (grayscale converted automatically)
-- **Content**: Brain MRI/CT scan images
+- **Content**: Brain MRI scans
 
 ### Training Configuration
 
@@ -285,7 +287,7 @@ The app can be deployed to Streamlit Cloud. See deployment documentation for det
 
 ## Notes
 
-- The model is trained on brain tumor MRI data, mapped to bleeding/no_bleeding classification
+- The model only detects tumors. It was not trained on bleeding, strokes or CT scans
 - For production use, ensure proper medical validation and regulatory compliance
 - Model performance depends on image quality and similarity to training data
 - Large model files are stored using Git LFS

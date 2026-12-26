@@ -5,8 +5,8 @@ To cite this work, use the following:
 ## BibTeX
 
 ```bibtex
-@article{brain_bleeding_classification_2024,
-  title={Deep Learning for Automated Brain Hemorrhage Detection in Medical Imaging: A Comparative Study of Transfer Learning Architectures},
+@article{brain_tumor_classification_2024,
+  title={Deep Learning for Automated Brain Tumor Detection in MRI Scans: A Comparative Study of Transfer Learning Architectures},
   author={Your Name},
   journal={Journal/Conference Name},
   year={2024},
@@ -17,7 +17,7 @@ To cite this work, use the following:
 
 ## Plain Text
 
-Your Name. "Deep Learning for Automated Brain Hemorrhage Detection in Medical Imaging: A Comparative Study of Transfer Learning Architectures." Journal/Conference Name, 2024. Code available at: https://github.com/Thespaceblade/Brain-ML-Model
+Your Name. "Deep Learning for Automated Brain Tumor Detection in MRI Scans: A Comparative Study of Transfer Learning Architectures." Journal/Conference Name, 2024. Code available at: https://github.com/Thespaceblade/Brain-ML-Model
 
 ## Dataset Citation
 
