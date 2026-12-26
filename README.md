@@ -226,20 +226,26 @@ Brain-ML-Model/
 
 ## Model Performance
 
-The repo holds two ResNet50 models, trained and tested separately:
+The repo holds two ResNet50 models. Both were re-evaluated in December 2026 on version 1 of the dataset, the version they were trained on.
 
 | | App model | Research model |
 |---|---|---|
 | **File** | `models/best_model_infer.pth` | `models/research/resnet50_research_best.pth` |
 | **Used by the live app** | Yes | No |
 | **Trained for** | 1 epoch | 48 epochs |
-| **Validation accuracy** | 95.8% | 99.9% |
-| **Test accuracy** | ~91% | 99.6% (921 of 925) |
-| **Precision** | ~95% | 99.5% |
-| **Recall** | ~92% | 99.8% |
-| **F1-score** | ~93% | 99.7% |
+| **Accuracy on 777 unseen images** | **96.4%** | **99.5%** |
+| Precision | 96.4% | 99.7% |
+| Recall | 99.0% | 99.7% |
+| Specificity | 88.2% | 98.9% |
+| **Originally reported test accuracy** | 90.9% (1,192 of 1,311) | 99.6% (921 of 925) |
 
-The two test scores aren't directly comparable, because each model was tested on its own split of the data. The research model's test images were a random 15% of the same pool it trained on. That split wasn't checked for duplicate images or for scans of the same patient on both sides, so 99.6% may be higher than it would score on new patients.
+The two original scores used different test sets, so they can't be compared with each other. The 777 images can: they come from the 15% of the Training folder that `prepare_kaggle_data.py` leaves out, minus any exact copy of an image in the training pool.
+
+### Duplicate images in the dataset
+
+The dataset repeats itself: 726 of its 7,023 images belong to a group of exact copies, and more are the same scan with different contrast. The research run pooled every image before splitting at random, so an estimated 26% of its test images had a copy or near copy in its training set.
+
+Removing near copies as well leaves 617 unseen images, where the research model still scores 99.4% and the app model 97.6%. Only 32 of those show no tumor, so that set says little about false alarms. The dataset has no patient IDs, so different scans of one patient could still appear on both sides, and none of this shows how either model does on scans from another hospital.
 
 ## Configuration
 

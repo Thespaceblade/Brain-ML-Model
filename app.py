@@ -2275,9 +2275,9 @@ def page_research():
     
     st.info(
         "These results are for the 48-epoch research model. Predictions in this app come from an "
-        "earlier model trained for 1 epoch (about 91% test accuracy). The research test images were a random "
-        "15% of the same dataset and weren't checked for duplicates or shared patients, so expect "
-        "lower accuracy on new scans."
+        "earlier model trained for 1 epoch. On the same 777 images that neither model trained on, "
+        "the research model scores 99.5% and the app's model 96.4%. About a quarter of the research "
+        "test images below had a copy or near copy in the training set."
     )
     
     # Create tabs for better organization
