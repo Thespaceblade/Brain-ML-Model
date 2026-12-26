@@ -138,7 +138,7 @@ python scripts/train.py \
 Evaluate a trained model:
 
 ```bash
-python scripts/evaluate.py --model_path models/best_model.pth --data_dir data/test
+python evaluate.py --model_path models/best_model.pth --data_dir data
 ```
 
 ### Prediction on Single Image
@@ -214,8 +214,9 @@ Brain-ML-Model/
 │   ├── data_loader.py         # Data loading and transforms
 │   └── utils.py               # Utility functions
 ├── models/                     # Saved model checkpoints
-│   ├── best_model.pth         # Best model (by validation accuracy)
-│   └── final_model.pth        # Final model after training
+│   ├── best_model.pth         # App model, full training checkpoint
+│   ├── best_model_infer.pth   # App model, weights only (used by the app)
+│   └── research/              # Research model
 ├── logs/                       # Training logs and plots
 └── data/                       # Dataset (not in repo)
     ├── train/
@@ -225,16 +226,20 @@ Brain-ML-Model/
 
 ## Model Performance
 
-The model achieves the following performance metrics:
+The repo holds two ResNet50 models, trained and tested separately:
 
-- **Training Accuracy**: ~85%
-- **Validation Accuracy**: ~96%
-- **Test Accuracy**: ~91%
-- **Precision**: ~95%
-- **Recall**: ~92%
-- **F1-Score**: ~93%
+| | App model | Research model |
+|---|---|---|
+| **File** | `models/best_model_infer.pth` | `models/research/resnet50_research_best.pth` |
+| **Used by the live app** | Yes | No |
+| **Trained for** | 1 epoch | 48 epochs |
+| **Validation accuracy** | 95.8% | 99.9% |
+| **Test accuracy** | ~91% | 99.6% (921 of 925) |
+| **Precision** | ~95% | 99.5% |
+| **Recall** | ~92% | 99.8% |
+| **F1-score** | ~93% | 99.7% |
 
-*Note: Performance may vary based on training configuration and dataset.*
+The two test scores aren't directly comparable, because each model was tested on its own split of the data. The research model's test images were a random 15% of the same pool it trained on. That split wasn't checked for duplicate images or for scans of the same patient on both sides, so 99.6% may be higher than it would score on new patients.
 
 ## Configuration
 

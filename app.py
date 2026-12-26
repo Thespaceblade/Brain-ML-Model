@@ -2269,9 +2269,16 @@ def page_research():
     <div class="experiment-hero">
         <h1>Complete Model Evaluation</h1>
         <p>Comprehensive experimental evaluation of the Brain Bleeding Classification model</p>
-        <p style="font-size: 1rem; opacity: 0.9;">ResNet50 Transfer Learning | 99.57% Test Accuracy</p>
+        <p style="font-size: 1rem; opacity: 0.9;">Research model: ResNet50 Transfer Learning | 99.57% Test Accuracy</p>
     </div>
     """, unsafe_allow_html=True)
+    
+    st.info(
+        "These results are for the 48-epoch research model. Predictions in this app come from an "
+        "earlier model trained for 1 epoch (about 91% test accuracy). The research test images were a random "
+        "15% of the same dataset and weren't checked for duplicates or shared patients, so expect "
+        "lower accuracy on new scans."
+    )
     
     # Create tabs for better organization
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
@@ -2312,7 +2319,7 @@ def page_research():
             st.markdown("""
             <div class="config-card">
                 <h4>Results</h4>
-                <p>99.57% test accuracy with comprehensive evaluation metrics</p>
+                <p>99.57% test accuracy for the research model (not the one the app runs)</p>
             </div>
             """, unsafe_allow_html=True)
         
