@@ -138,13 +138,13 @@ python scripts/train.py \
 Evaluate a trained model:
 
 ```bash
-python evaluate.py --model_path models/best_model.pth --data_dir data
+python evaluate.py --model_path models/best_model_infer.pth --data_dir data
 ```
 
 ### Prediction on Single Image
 
 ```bash
-python scripts/predict.py --model_path models/best_model.pth --image_path path/to/image.jpg
+python scripts/predict.py --model_path models/best_model_infer.pth --image_path path/to/image.jpg
 ```
 
 ### Web Interface
@@ -214,9 +214,9 @@ Brain-ML-Model/
 │   ├── data_loader.py         # Data loading and transforms
 │   └── utils.py               # Utility functions
 ├── models/                     # Saved model checkpoints
-│   ├── best_model.pth         # App model, full training checkpoint
-│   ├── best_model_infer.pth   # App model, weights only (used by the app)
-│   └── research/              # Research model
+│   ├── best_model_infer.pth   # Weights the app uses
+│   ├── best_model.pth         # Previous app model (1 epoch)
+│   └── research/              # Current model, full training checkpoint
 ├── logs/                       # Training logs and plots
 └── data/                       # Dataset (not in repo)
     ├── train/
@@ -228,16 +228,17 @@ Brain-ML-Model/
 
 The repo holds two ResNet50 models. Both were re-evaluated in December 2026 on version 1 of the dataset, the version they were trained on.
 
-| | App model | Research model |
+| | Current app model | Previous app model |
 |---|---|---|
-| **File** | `models/best_model_infer.pth` | `models/research/resnet50_research_best.pth` |
-| **Used by the live app** | Yes | No |
-| **Trained for** | 1 epoch | 48 epochs |
-| **Accuracy on 777 unseen images** | **96.4%** | **99.5%** |
-| Precision | 96.4% | 99.7% |
-| Recall | 99.0% | 99.7% |
-| Specificity | 88.2% | 98.9% |
-| **Originally reported test accuracy** | 90.9% (1,192 of 1,311) | 99.6% (921 of 925) |
+| **File** | `models/best_model_infer.pth` | `models/best_model.pth` |
+| **Trained for** | 48 epochs | 1 epoch |
+| **Accuracy on 777 unseen images** | **99.5%** | **96.4%** |
+| Precision | 99.7% | 96.4% |
+| Recall | 99.7% | 99.0% |
+| Specificity | 98.9% | 88.2% |
+| **Originally reported test accuracy** | 99.6% (921 of 925) | 90.9% (1,192 of 1,311) |
+
+The current model is the research model: `best_model_infer.pth` holds the same weights as `models/research/resnet50_research_best.pth` without the training state. The hosted app resizes images slightly differently from the training code, and scores 99.4% on the same 777 images.
 
 The two original scores used different test sets, so they can't be compared with each other. The 777 images can: they come from the 15% of the Training folder that `prepare_kaggle_data.py` leaves out, minus any exact copy of an image in the training pool.
 
@@ -245,7 +246,7 @@ The two original scores used different test sets, so they can't be compared with
 
 The dataset repeats itself: 726 of its 7,023 images belong to a group of exact copies, and more are the same scan with different contrast. The research run pooled every image before splitting at random, so an estimated 26% of its test images had a copy or near copy in its training set.
 
-Removing near copies as well leaves 617 unseen images, where the research model still scores 99.4% and the app model 97.6%. Only 32 of those show no tumor, so that set says little about false alarms. The dataset has no patient IDs, so different scans of one patient could still appear on both sides, and none of this shows how either model does on scans from another hospital.
+Removing near copies as well leaves 617 unseen images, where the research model still scores 99.4% and the previous app model 97.6%. Only 32 of those show no tumor, so that set says little about false alarms. The dataset has no patient IDs, so different scans of one patient could still appear on both sides, and none of this shows how either model does on scans from another hospital.
 
 ## Configuration
 

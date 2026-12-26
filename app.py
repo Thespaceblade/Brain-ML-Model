@@ -2269,15 +2269,14 @@ def page_research():
     <div class="experiment-hero">
         <h1>Complete Model Evaluation</h1>
         <p>Comprehensive experimental evaluation of the Brain Bleeding Classification model</p>
-        <p style="font-size: 1rem; opacity: 0.9;">Research model: ResNet50 Transfer Learning | 99.57% Test Accuracy</p>
+        <p style="font-size: 1rem; opacity: 0.9;">ResNet50 Transfer Learning | 99.57% Test Accuracy</p>
     </div>
     """, unsafe_allow_html=True)
     
     st.info(
-        "These results are for the 48-epoch research model. Predictions in this app come from an "
-        "earlier model trained for 1 epoch. On the same 777 images that neither model trained on, "
-        "the research model scores 99.5% and the app's model 96.4%. About a quarter of the research "
-        "test images below had a copy or near copy in the training set."
+        "These results are for the model this app runs. About a quarter of the test images below had "
+        "a copy or near copy in the training set, so the model was checked again on 777 images it "
+        "never trained on. Through this app it gets 99.4% of them right."
     )
     
     # Create tabs for better organization
@@ -2319,7 +2318,7 @@ def page_research():
             st.markdown("""
             <div class="config-card">
                 <h4>Results</h4>
-                <p>99.57% test accuracy for the research model (not the one the app runs)</p>
+                <p>99.57% test accuracy, and 99.4% on 777 images it never trained on</p>
             </div>
             """, unsafe_allow_html=True)
         
